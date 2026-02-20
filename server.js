@@ -93,6 +93,15 @@ app.get('/api/movies/top_rated', async (req, res) => {
     } catch (error) { res.status(500).json({ error: 'TMDB Top Rated Failed' }); }
 });
 
+// 5. ROUTE: External IDs (for IMDB ID lookup)
+app.get('/api/movies/external_ids', async (req, res) => {
+    try {
+        const { type, id } = req.query;
+        const response = await axios.get(`https://api.themoviedb.org/3/${type || 'movie'}/${id}/external_ids?api_key=${TMDB_KEY}`);
+        res.json(response.data);
+    } catch (error) { res.status(500).json({ error: 'TMDB External IDs Failed' }); }
+});
+
 // 5. UPDATED ROUTE: AI Chat (Gemini 1.5 Flash)
 app.post('/api/ai/chat', async (req, res) => {
     try {
